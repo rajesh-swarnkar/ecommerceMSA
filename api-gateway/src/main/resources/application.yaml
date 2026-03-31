@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway: # <--- This is correct for WebFlux
+      routes:
+        - id: product-service
+          uri: lb://product-service
+          predicates:
+            - Path=/products/**
+        - id: product-detail-service
+          uri: lb://product-detail-service
+          predicates:
+            - Path=/details/**
+        - id: cart-service
+          uri: lb://cart-service
+          predicates:
+            - Path=/cart/**
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+              - Path=/notification/**
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+           - Path=/orders/**
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/auth/**
+
+  #loggin
+  zipkin:
+    base-url: http://localhost:9411
+management:
+  tracing:
+    sampling:
+      probability: 1.0  # Captures 100% of requests (default is 0.1)
+  zipkin:
+    tracing:
+      endpoint: "http://localhost:9411/api/v2/spans"
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:}, traceId=%X{traceId}, spanId=%X{spanId}]"
+
+
+server:
+  port: 8080
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+jwt:
+  secret: mysecretkeymysecretkeymysecretkey

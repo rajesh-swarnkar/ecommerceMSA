@@ -1,0 +1,45 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: product-detail-service
+
+  datasource:
+    url: jdbc:h2:mem:product_detail_db
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password # It is safer to give it a simple password
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    show-sql: true # Added this so you can see the INSERTs in your logs
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  #loggin
+  zipkin:
+    base-url: http://localhost:9411
+management:
+  tracing:
+    sampling:
+      probability: 1.0  # Captures 100% of requests (default is 0.1)
+  zipkin:
+    tracing:
+      endpoint: "http://localhost:9411/api/v2/spans"
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:}, traceId=%X{traceId}, spanId=%X{spanId}]"
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka

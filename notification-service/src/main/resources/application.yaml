@@ -1,0 +1,24 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: notification-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: product-group
+  #loggin
+  zipkin:
+    base-url: http://localhost:9411
+management:
+  tracing:
+    sampling:
+      probability: 1.0  # Captures 100% of requests (default is 0.1)
+  zipkin:
+    tracing:
+      endpoint: "http://localhost:9411/api/v2/spans"
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:}, traceId=%X{traceId}, spanId=%X{spanId}]"
